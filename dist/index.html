@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prosperity Diffusion: 2025–2050 | Innovation-Led Growth & Poverty Reduction Simulation</title>
+  <meta name="description" content="Interactive dashboard simulating prosperity diffusion pathways to 2050 through infrastructure, digital connectivity, trade, and institutional reforms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-DD5K-6tE.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-COtc_Z2m.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="header-left">
+        <div class="logo-badge">PD</div>
+        <div class="header-text">
+          <h1>Prosperity Diffusion: 2025–2050</h1>
+          <p class="tagline">INNOVATION-LED GROWTH & POVERTY REDUCTION SIMULATION</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="year-display" class="year-display">2025</span>
+        <span class="data-source">Calibrated from World Bank, IMF, WEO,<br/>UN Population Division, OECD Data</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="main-content">
+      <!-- Map Panel -->
+      <div id="map-panel">
+        <svg id="world-map"></svg>
+        <!-- Map Legend -->
+        <div id="map-legend">
+          <div class="legend-title">TOTAL POVERTY (EXTREME + MODERATE)</div>
+          <div class="legend-bar">
+            <div class="legend-gradient"></div>
+            <div class="legend-labels">
+              <span>&lt;5%</span><span>15%</span><span>30%</span><span>45%</span><span>60%+</span>
+            </div>
+          </div>
+        </div>
+        <!-- Hub Legend -->
+        <div id="hub-legend">
+          <div class="hub-item"><span class="hub-dot core"></span> Core Hub</div>
+          <div class="hub-item"><span class="hub-dot regional"></span> Regional Hub</div>
+          <div class="hub-item"><span class="hub-dot emerging"></span> Emerging Hub</div>
+          <div class="hub-note">Lines: diffusion intensity<br/>by trade, FDI, digital, migration</div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-section">
+          <h3 class="section-label">SCENARIOS</h3>
+          <div class="scenario-buttons">
+            <button class="scenario-btn active" data-scenario="baseline">Baseline</button>
+            <button class="scenario-btn" data-scenario="accelerated">Accelerated<br/>Reform</button>
+            <button class="scenario-btn" data-scenario="fragmentation">Fragmentation</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="section-label">GROWTH DRIVERS</h3>
+          <div class="driver-slider" data-driver="infrastructure">
+            <div class="driver-info">
+              <span class="driver-icon">🏗️</span>
+              <span class="driver-name">Infrastructure Investment</span>
+              <span class="driver-value">50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="driver-slider" data-driver="digital">
+            <div class="driver-info">
+              <span class="driver-icon">📡</span>
+              <span class="driver-name">Digital Connectivity</span>
+              <span class="driver-value">55</span>
+            </div>
+            <input type="range" min="0" max="100" value="55" />
+          </div>
+          <div class="driver-slider" data-driver="trade">
+            <div class="driver-info">
+              <span class="driver-icon">🚢</span>
+              <span class="driver-name">Trade Openness</span>
+              <span class="driver-value">50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="driver-slider" data-driver="institutional">
+            <div class="driver-info">
+              <span class="driver-icon">🏛️</span>
+              <span class="driver-name">Institutional Capacity</span>
+              <span class="driver-value">45</span>
+            </div>
+            <input type="range" min="0" max="100" value="45" />
+          </div>
+          <div class="driver-slider" data-driver="human_capital">
+            <div class="driver-info">
+              <span class="driver-icon">🎓</span>
+              <span class="driver-name">Human Capital</span>
+              <span class="driver-value">50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="driver-slider" data-driver="demographic">
+            <div class="driver-info">
+              <span class="driver-icon">👨‍👩‍👧‍👦</span>
+              <span class="driver-name">Demographic Dividends</span>
+              <span class="driver-value">50</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" />
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="section-label">POLICY INTERVENTIONS</h3>
+          <div class="policy-toggle" data-policy="education">
+            <span class="policy-icon">📚</span>
+            <span class="policy-name">Education Expansion</span>
+            <label class="switch"><input type="checkbox" /><span class="slider-toggle"></span></label>
+          </div>
+          <div class="policy-toggle" data-policy="broadband">
+            <span class="policy-icon">📶</span>
+            <span class="policy-name">Broadband Rollout</span>
+            <label class="switch"><input type="checkbox" /><span class="slider-toggle"></span></label>
+          </div>
+          <div class="policy-toggle" data-policy="trade_agreements">
+            <span class="policy-icon">📋</span>
+            <span class="policy-name">Trade Agreements</span>
+            <label class="switch"><input type="checkbox" /><span class="slider-toggle"></span></label>
+          </div>
+          <div class="policy-toggle" data-policy="climate">
+            <span class="policy-icon">🔥</span>
+            <span class="policy-name climate-shock">Climate Shocks</span>
+            <label class="switch"><input type="checkbox" /><span class="slider-toggle"></span></label>
+          </div>
+          <div class="policy-toggle" data-policy="governance">
+            <span class="policy-icon">⚖️</span>
+            <span class="policy-name">Governance Reform</span>
+            <label class="switch"><input type="checkbox" /><span class="slider-toggle"></span></label>
+          </div>
+        </div>
+
+        <!-- Structural Transformation -->
+        <div class="sidebar-section">
+          <h3 class="section-label">STRUCTURAL TRANSFORMATION</h3>
+          <div id="struct-transform">
+            <div class="struct-bar-container">
+              <div class="struct-bar agr" id="bar-agr" style="width:35%"></div>
+              <div class="struct-bar ind" id="bar-ind" style="width:30%"></div>
+              <div class="struct-bar svc" id="bar-svc" style="width:35%"></div>
+            </div>
+            <div class="struct-labels">
+              <span class="struct-label"><span class="struct-dot agr"></span> Agr <span id="val-agr">35%</span></span>
+              <span class="struct-label"><span class="struct-dot ind"></span> Ind <span id="val-ind">30%</span></span>
+              <span class="struct-label"><span class="struct-dot svc"></span> Svc <span id="val-svc">35%</span></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Metrics Strip -->
+    <div id="metrics-strip">
+      <div class="metric">
+        <div class="metric-label">EXTREME POVERTY (&lt;$2.15/DAY)</div>
+        <div class="metric-value" id="metric-extreme">9.5%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">MODERATE POVERTY (&gt;$6.85/DAY)</div>
+        <div class="metric-value" id="metric-moderate">35.3%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">INEQUALITY (GINI)</div>
+        <div class="metric-value" id="metric-gini">37.7</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">GDP PER CAPITA (PPP)</div>
+        <div class="metric-value" id="metric-gdp">$21,070</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">URBANIZATION</div>
+        <div class="metric-value" id="metric-urban">56.9%</div>
+      </div>
+    </div>
+
+    <!-- Timeline Controls -->
+    <div id="timeline">
+      <div class="timeline-controls">
+        <button id="play-btn" class="play-btn">
+          <span class="play-icon">▶</span> Play
+        </button>
+        <div class="speed-controls">
+          <button class="speed-btn active" data-speed="1">1x</button>
+          <button class="speed-btn" data-speed="2">2x</button>
+        </div>
+      </div>
+      <div class="timeline-track">
+        <input type="range" id="timeline-slider" min="2025" max="2050" value="2025" step="1" />
+        <div class="timeline-labels">
+          <span>2025</span><span>2030</span><span>2035</span><span>2040</span><span>2045</span><span>2050</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading">
+      <div class="loading-spinner"></div>
+      <p>Loading simulation data…</p>
+    </div>
+  </div>
+</body>
+</html>
